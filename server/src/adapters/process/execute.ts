@@ -20,6 +20,12 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
   const cwd = asString(config.cwd, process.cwd());
   const envConfig = parseObject(config.env);
   const env: Record<string, string> = { ...buildPaperclipEnv(agent) };
+  if (ctx.context?.issueId) {
+    env.PAPERCLIP_ISSUE_ID = String(ctx.context.issueId);
+  }
+  if (ctx.context?.runId) {
+    env.PAPERCLIP_RUN_ID = String(ctx.context.runId);
+  }
   for (const [k, v] of Object.entries(envConfig)) {
     if (typeof v === "string") env[k] = v;
   }
